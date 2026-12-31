@@ -4,29 +4,29 @@ def forward_pass(n, wghts, df, bias_hidden1, bias_hidden2, bias_output, hidden1_
                  hidden2_before_relu, hidden2_after_relu):
     neurons_hidden_1 = [0, 0, 0, 0]
     neurons_hidden_2 = [0, 0, 0, 0]
-    row = df.iloc[n].drop("is_sport")
+    row = df[n]
     w = 0
     s = 0
 
-    for val in row:
-        for i in range(4):
+    for i in range(4):
+        for val in row:
             neurons_hidden_1[i] += val * wghts[w]
             w += 1
     for i in range(4):
         neurons_hidden_1[i] += bias_hidden1[i]
 
-    hidden1_before_relu.append(neurons_hidden_1)
+    hidden1_before_relu.append(neurons_hidden_1.copy())
     relu(neurons_hidden_1)
     hidden1_after_relu.append(neurons_hidden_1)
 
     for i in range(4):
         for j in range(4):
-            neurons_hidden_2[j] += neurons_hidden_1[i] * wghts[w]
+            neurons_hidden_2[i] += neurons_hidden_1[j] * wghts[w]
             w += 1
     for i in range(4):
         neurons_hidden_2[i] += bias_hidden2[i]
 
-    hidden2_before_relu.append(neurons_hidden_2)
+    hidden2_before_relu.append(neurons_hidden_2.copy())
     relu(neurons_hidden_2)
     hidden2_after_relu.append(neurons_hidden_2)
 

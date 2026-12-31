@@ -16,6 +16,8 @@ max_values = {}
 save_min_max_values(cp_df, min_values, max_values)
 normalization(cp_df, min_values, max_values)
 normalization(cp_test_df, min_values, max_values)
+cp_df = cp_df.drop(columns=["is_sport"]).values.tolist()
+cp_test_df = cp_test_df.drop(columns=["is_sport"]).values.tolist()
 
 must_results = get_must_results(og_df)
 results = []
@@ -30,15 +32,14 @@ hidden2_after_relu = []
 weights_input = [random.uniform(-0.5, 0.5) for _ in range(16)]
 weights_middle = [random.uniform(-0.5, 0.5) for _ in range(16)]
 weights_output = [random.uniform(-0.5, 0.5) for _ in range(4)]
-bias_hidden1 = [random.uniform(-0.5, 0.5) for _ in range(4)]
-bias_hidden2 = [random.uniform(-0.5, 0.5) for _ in range(4)]
+bias_hidden1 = [0.1] * 4
+bias_hidden2 = [0.1] * 4
 bias_output = random.uniform(-0.5, 0.5)
 
-learning_rate = 0.005
+learning_rate = 0.5
 epochs = 250
 
 if __name__ == "__main__":
-    print("It can take a while... (cause it's not optimized)\n")
     for epoch in range(epochs):
         results = []
         hidden1_before_relu.clear()
@@ -59,6 +60,12 @@ if __name__ == "__main__":
 
         if epoch % 25 == 0:
             print(f"MSE: {mse(must_results, results)}")
+
+    results = []
+    for i in range(len(cp_df)):
+        prediction = forward_pass(i, weights_input + weights_middle + weights_output, cp_df, bias_hidden1,
+                                  bias_hidden2, bias_output, [], [], [], [])
+        results.append(prediction)
 
     print(f"Final MSE: {mse(must_results, results)}")
     print(f"Final training accuracy: {accuracy(results, must_results)}%")

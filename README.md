@@ -1,27 +1,28 @@
 # Car Classifier - Neural Network from Scratch
 
-This simple project is a small neural network written in Python, without using any machine learning libraries like TensorFlow or PyTorch. Its goal is to classify whether a car is sport or not, based on several parameters.
+This small neural network classifies cars as sports cars or non-sports cars. The forward pass and backpropagation are written in Python from scratch. The project uses `pandas` to load and prepare the data.
 
 ## What the Model Does
 
-Given 4 input features  of a car:
-- Max speed
-- Weight
-- Acceleration
+The model uses four features:
+
+- Top speed (km/h)
+- Weight (kg)
+- Acceleration time from 0 to 100 km/h (seconds)
 - Number of seats
 
-the model predicts whether the car is sport or non-sport, and provides a probability score.
+The network returns a score between 0 and 1. A score of 0.5 or higher means the model predicts a sports car.
 
 ---
 
 ## Project Structure
 
-- 'main.py' - lets the user input car features and get predictions from the model
-- 'train.py' - trains the model using the provided dataset ('cars.csv')
-- 'model.py' - defines the neural network structure and how it makes predictions
-- 'data.py' - handles data loading, normalization, and processing
-- 'metrics.py' - contains simple functions to check how well the model is performing
-- 'user_input.py' - manages user interaction
+- `main.py` runs training, reports accuracy and starts the interactive classifier.
+- `train.py` calculates gradients and updates the weights and biases.
+- `model.py` defines the forward pass, ReLU and sigmoid.
+- `data.py` loads the CSV files and normalizes the features.
+- `metrics.py` calculates mean squared error and accuracy.
+- `user_input.py` reads car specifications from the terminal and predicts the class.
 
 ---
 
@@ -32,45 +33,38 @@ the model predicts whether the car is sport or non-sport, and provides a probabi
 - Input layer: 4 neurons (one for each feature)
 - Hidden layer 1: 4 neurons, with ReLU activation
 - Hidden layer 2: 4 neurons, with ReLU activation
-- Output layer: 1 neuron, with Sigmoid activation (gives probability from 0 to 1)
+- Output layer: 1 neuron with sigmoid activation
 
 ### Training
 
 - Loss function: Mean Squared Error (MSE)
-- Backpropagation:
-- Learning rate: adjustable, default is 0.005
-- Epochs: customizable, default is 250
+- Optimization: full-batch gradient descent with backpropagation
+- Learning rate: 0.5
+- Epochs: 250
+
+You can change `learning_rate` and `epochs` in `main.py`. The program converts the normalized features to Python lists once before training. After the last update, it uses the final weights to calculate training and test accuracy.
 
 ---
 
 ## Dataset
 
-There are 2 types of dataset:
-- 'cars.csv': is used for training the model, which includes:
-  - 200 training examples: 100 sports cars and 100 non-sports
-- 'test_cars.csv': is used for testing the model, which includes:
-  - 50 test examples: 25 sports cars and 25 non-sports
+Both CSV files contain synthetic data.
+
+- `cars.csv` contains 200 training examples (100 sports cars and 100 non-sports cars).
+- `test_cars.csv` contains 50 test examples (25 sports cars and 25 non-sports cars).
 
 ### Normalization
 
-Before training and testing, all data is normalized using Min-Max Scaling to ensure that features are on the same scale.
+The program calculates the minimum and maximum of each feature using only the training data. It uses those same values to scale the training data, test data and cars entered in the terminal.
 
-## How to run (Windows)
+## How to Run (Windows)
 
-1. Make sure you have Python 3 installed:
-    $ python --version
-2. Install required library by running:
-    $ pip install pandas
-3. Download or clone the project from GitHub.
-4. Navigate to the project folder and run:
-    $ python main.py
-5. Follow the instructions in the terminal to input car data and classify it.
+1. Install Python 3 and download or clone the repository.
+2. Open a terminal in the project folder.
+3. Install pandas with `python -m pip install pandas`.
+4. Run `python main.py`.
+5. After training, type `y` to classify a car or `n` to exit.
 
-## Requirements
-- pandas 
+## Example Results
 
-## Limitations
-
-- The training process is quite slow due to the lack of optimization.
-- The model is trained on simplified, synthetic data and  may not generalize well to real world cars.
-- The neural network architecture is very basic, which can lead to low accuracy and high MSE in some cases.
+In one run with the default settings, the model correctly classified all 200 training examples and all 50 test examples. These results apply to the included synthetic datasets.
